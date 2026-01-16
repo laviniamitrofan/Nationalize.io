@@ -1,6 +1,6 @@
 body {
-  font-family: Arial, sans-serif;
-  background-color: #f5f5f5;
+  font-family: tahoma;
+  background-color: #9ee7ef;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -24,7 +24,7 @@ button {
 #result {
   width: 300px;
   padding: 10px;
-  background: #fff;
+  background: #ffffff;
   border: 1px solid #ddd;
   min-height: 20px;
 }
