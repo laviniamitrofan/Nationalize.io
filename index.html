@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8" />
+  <title>Nationalize.io Demo</title>
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <input type="text" id="nameInput" placeholder="Introdu un nume" />
+  <button id="searchBtn">Caută țara</button>
+  <div id="result"></div>
+
+  <script>
+    console.log('[INIT] Script incarcat');
+
+    const nameInput = document.getElementById('nameInput');
+    const searchBtn = document.getElementById('searchBtn');
+    const resultDiv = document.getElementById('result');
+
+    searchBtn.addEventListener('click', getCountry);
+
+    async function getCountry() {
+      console.log('[START] getCountry');
+
+      const name = nameInput.value.trim();
+
+      if (!name) {
+        resultDiv.innerText = 'Introdu un nume.';
+        return;
+      }
+
+      resultDiv.innerText = 'Se caută...';
+
+      try {
+        const response = await fetch(`https://api.nationalize.io?name=${name}`);
+        if (!response.ok) throw new Error(response.status);
+
+        const data = await response.json();
+
+        if (!data.country.length) {
+          resultDiv.innerText = 'Nu s-au găsit rezultate.';
+          return;
+        }
+
+        const top = data.country[0];
+        resultDiv.innerText =
+          `Țara: ${top.country_id} (${(top.probability * 100).toFixed(2)}%)`;
+
+      } catch (err) {
+        console.error(err);
+        resultDiv.innerText = 'Eroare API.';
+      }
+    }
+  </script>
+
+</body>
+</html>
